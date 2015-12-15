@@ -13,6 +13,10 @@ Defines a method that can be implemented by classes that convert Unicode
 * [com.upokecenter.text.ICharacterInput](wiki/com.upokecenter.text.ICharacterInput) -
 An interface for reading Unicode characters from a data source.
 
+* [com.upokecenter.text.CharacterReader](wiki/com.upokecenter.text.CharacterReader) -
+A general-purpose character input for reading Unicode text from byte streams
+ and text strings.
+
 * [com.upokecenter.text.Encodings](wiki/com.upokecenter.text.Encodings) -
 Contains methods for converting text from one character encoding to another.
 
