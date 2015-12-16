@@ -11,11 +11,11 @@ Defines a method that can be implemented by classes that convert Unicode
 * [com.upokecenter.text.ICharacterEncoding](wiki/com.upokecenter.text.ICharacterEncoding) - &nbsp;
 
 * [com.upokecenter.text.ICharacterInput](wiki/com.upokecenter.text.ICharacterInput) -
-An interface for reading Unicode characters from a data source.
+An interface for reading Unicode code points from a data source.
 
 * [com.upokecenter.text.CharacterReader](wiki/com.upokecenter.text.CharacterReader) -
-A general-purpose character input for reading Unicode text from byte streams
- and text strings.
+A general-purpose character input for reading text from byte streams and
+ text strings.
 
 * [com.upokecenter.text.Encodings](wiki/com.upokecenter.text.Encodings) -
 Contains methods for converting text from one character encoding to another.
@@ -25,6 +25,9 @@ A generic interface for reading data one byte at a time.
 
 * [com.upokecenter.util.IByteWriter](wiki/com.upokecenter.util.IByteWriter) -
 A generic interface for writing bytes of data.
+
+* [com.upokecenter.util.IReader](wiki/com.upokecenter.util.IReader) -
+A generic interface for reading bytes of data from a data source.
 
 * [com.upokecenter.util.IWriter](wiki/com.upokecenter.util.IWriter) -
 A generic interface for writing bytes of data.

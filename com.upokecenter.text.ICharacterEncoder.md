@@ -34,9 +34,9 @@ Converts a Unicode code point to bytes and writes the bytes to an output
  0x10ffff), or the value -1 indicating the end of the stream.
 
 * <code>output</code> - Output stream where the converted bytes will be written. The
- decoder can maintain internal state, including data on bytes already
- passed as input, so this parameter should not change when using the
- same character encoder object.
+ decoder can maintain internal state, including data on code points
+ already passed as input, so this parameter should not change when
+ using the same character encoder object.
 
 **Returns:**
 
@@ -67,9 +67,9 @@ Converts a Unicode code point to bytes and writes the bytes to an output
  0x10ffff), or the value -1 indicating the end of the stream.
 
 * <code>output</code> - Output stream where the converted bytes will be written. The
- decoder can maintain internal state, including data on bytes already
- passed as input, so this parameter should not change when using the
- same character encoder object.
+ decoder can maintain internal state, including data on code points
+ already passed as input, so this parameter should not change when
+ using the same character encoder object.
 
 **Returns:**
 

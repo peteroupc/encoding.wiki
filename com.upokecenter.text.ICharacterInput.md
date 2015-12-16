@@ -2,7 +2,7 @@
 
     public interface ICharacterInput
 
-An interface for reading Unicode characters from a data source.
+An interface for reading Unicode code points from a data source.
 
 ## Methods
 
@@ -11,13 +11,13 @@ An interface for reading Unicode characters from a data source.
     int length)`<br>
  Reads a sequence of Unicode code points from a data source.
 * `int ReadChar()`<br>
- Reads a Unicode character from a data source.
+ Reads a Unicode code point from a data source.
 
 ## Method Details
 
 ### ReadChar
     int ReadChar()
-Reads a Unicode character from a data source.
+Reads a Unicode code point from a data source.
 
 **Returns:**
 

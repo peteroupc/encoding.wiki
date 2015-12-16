@@ -2,88 +2,135 @@
 
     public final class CharacterReader extends Object implements ICharacterInput
 
-A general-purpose character input for reading Unicode text from byte streams
- and text strings. It supports UTF-8 by default, but can be configured
- to support UTF-16 and UTF-32 as well.
+A general-purpose character input for reading text from byte streams and
+ text strings. When reading byte streams, this class supports the
+ UTF-8 character encoding by default, but can be configured to support
+ UTF-16 and UTF-32 as well.
 
 ## Methods
 
 * `CharacterReader(InputStream stream)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(InputStream stream,
                int mode)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(InputStream stream,
                int mode,
                boolean errorThrow)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(InputStream stream,
                int mode,
                boolean errorThrow,
                boolean dontSkipUtf8Bom)`<br>
  Initializes a new instance of the CharacterReader class.
 * `CharacterReader(String str)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(String str,
                boolean skipByteOrderMark)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(String str,
                boolean skipByteOrderMark,
                boolean errorThrow)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `int Read(int[] chars,
     int index,
     int length)`<br>
- Not documented yet.
+ Reads a series of characters from a Unicode stream or a string.
 * `int ReadChar()`<br>
  Reads the next character from a Unicode stream or a string.
 
 ## Constructors
 
 * `CharacterReader(InputStream stream)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(InputStream stream,
                int mode)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(InputStream stream,
                int mode,
                boolean errorThrow)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(InputStream stream,
                int mode,
                boolean errorThrow,
                boolean dontSkipUtf8Bom)`<br>
  Initializes a new instance of the CharacterReader class.
 * `CharacterReader(String str)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(String str,
                boolean skipByteOrderMark)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 * `CharacterReader(String str,
                boolean skipByteOrderMark,
                boolean errorThrow)`<br>
- Not documented yet.
+ Initializes a new instance of the CharacterReader class.
 
 ## Method Details
 
 ### CharacterReader
     public CharacterReader(String str)
-Not documented yet.
+Initializes a new instance of the CharacterReader class.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
 ### CharacterReader
     public CharacterReader(String str, boolean skipByteOrderMark)
-Not documented yet.
+Initializes a new instance of the CharacterReader class.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+* <code>skipByteOrderMark</code> - A Boolean object.
+
 ### CharacterReader
     public CharacterReader(String str, boolean skipByteOrderMark, boolean errorThrow)
-Not documented yet.
+Initializes a new instance of the CharacterReader class.
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+* <code>skipByteOrderMark</code> - A Boolean object.
+
+* <code>errorThrow</code> - Another Boolean object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
 ### CharacterReader
     public CharacterReader(InputStream stream)
-Not documented yet.
+Initializes a new instance of the CharacterReader class.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
 ### CharacterReader
     public CharacterReader(InputStream stream, int mode, boolean errorThrow)
-Not documented yet.
+Initializes a new instance of the CharacterReader class.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+* <code>mode</code> - A 32-bit signed integer.
+
+* <code>errorThrow</code> - A Boolean object.
+
 ### CharacterReader
     public CharacterReader(InputStream stream, int mode)
-Not documented yet.
+Initializes a new instance of the CharacterReader class.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+* <code>mode</code> - A 32-bit signed integer.
+
 ### CharacterReader
     public CharacterReader(InputStream stream, int mode, boolean errorThrow, boolean dontSkipUtf8Bom)
 Initializes a new instance of the CharacterReader class.
@@ -94,9 +141,12 @@ Initializes a new instance of the CharacterReader class.
 
 * <code>mode</code> - Not documented yet.
 
-* <code>errorThrow</code> - Not documented yet. (3).
+* <code>errorThrow</code> - If true, will throw an exception if invalid byte sequences
+ (in the detected encoding) are found in the byte stream.
 
-* <code>dontSkipUtf8Bom</code> - Not documented yet. (4).
+* <code>dontSkipUtf8Bom</code> - If the stream is detected as UTF-8 and this parameter
+ is <code>true</code>, won't skip the BOM character if it occurs at the
+ start of the stream.
 
 **Throws:**
 
@@ -104,7 +154,7 @@ Initializes a new instance of the CharacterReader class.
 
 ### Read
     public int Read(int[] chars, int index, int length)
-Not documented yet.
+Reads a series of characters from a Unicode stream or a string.
 
 **Specified by:**
 
@@ -112,7 +162,7 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>chars</code> - Output buffer.
+* <code>chars</code> - Not documented yet.
 
 * <code>index</code> - A zero-based index showing where the desired portion of <code>chars</code> begins.
 
@@ -121,8 +171,15 @@ Not documented yet.
 
 **Returns:**
 
-* The number of Unicode code points read, or 0 if the end of the
- source is reached.
+* A 32-bit signed integer.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>chars</code> is null.
+
+* <code>IllegalArgumentException</code> - Either "index" or "length" is less than 0 or
+ greater than "chars"'s length, or "chars"'s length minus "index" is
+ less than "length".
 
 ### ReadChar
     public int ReadChar()

@@ -8,27 +8,27 @@ Convenience class that contains static methods for wrapping byte arrays and
 ## Methods
 
 * `static IByteReader ToByteReader(byte[] bytes)`<br>
- Wraps a byte array into a byte reader.
+ Deprecated.
+Use ToReader instead.
+ Use ToReader instead.
 * `static IByteReader ToByteReader(byte[] bytes,
             int offset,
             int length)`<br>
- Wraps a portion of a byte array into a byte reader object.
+ Deprecated.
+Use ToReader instead.
+ Use ToReader instead.
 * `static IByteReader ToByteReader(InputStream input)`<br>
+ Deprecated.
+Use ToReader instead.
+ Use ToReader instead.
+* `static IReader ToReader(byte[] bytes)`<br>
+ Wraps a byte array into a byte reader.
+* `static IReader ToReader(byte[] bytes,
+        int offset,
+        int length)`<br>
+ Wraps a portion of a byte array into a byte reader object.
+* `static IReader ToReader(InputStream input)`<br>
  Wraps an input stream into a reader object.
-* `static IByteReader ToTransform(byte[] bytes)`<br>
- Deprecated.
-Renamed to ToByteReader.
- Renamed to ToByteReader.
-* `static IByteReader ToTransform(byte[] bytes,
-           int offset,
-           int length)`<br>
- Deprecated.
-Renamed to ToByteReader.
- Renamed to ToByteReader.
-* `static IByteReader ToTransform(InputStream input)`<br>
- Deprecated.
-Renamed to ToByteReader.
- Renamed to ToByteReader.
 * `static IWriter ToWriter(IByteWriter output)`<br>
  Wraps a byte writer (one that only implements a ReadByte method) to a writer
  (one that also implements a three-parameter Read method.)
@@ -37,8 +37,8 @@ Renamed to ToByteReader.
 
 ## Method Details
 
-### ToByteReader
-    public static IByteReader ToByteReader(byte[] bytes)
+### ToReader
+    public static IReader ToReader(byte[] bytes)
 Wraps a byte array into a byte reader. The reader will start at the
  beginning of the byte array. <p>In the .NET implementation, this
  method is implemented as an extension method to any byte array object
@@ -59,8 +59,8 @@ Wraps a byte array into a byte reader. The reader will start at the
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-### ToByteReader
-    public static IByteReader ToByteReader(byte[] bytes, int offset, int length)
+### ToReader
+    public static IReader ToReader(byte[] bytes, int offset, int length)
 Wraps a portion of a byte array into a byte reader object. <p>In the .NET
  implementation, this method is implemented as an extension method to
  any byte array object and can be called as follows:
@@ -90,8 +90,8 @@ Wraps a portion of a byte array into a byte reader object. <p>In the .NET
  than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
-### ToByteReader
-    public static IByteReader ToByteReader(InputStream input)
+### ToReader
+    public static IReader ToReader(InputStream input) throws IOException
 Wraps an input stream into a reader object. If an IOException is thrown by
  the input stream, the reader object throws IllegalStateException
  instead. <p>In the .NET implementation, this method is implemented as
@@ -112,63 +112,56 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 * <code>NullPointerException</code> - The parameter <code>input</code> is null.
 
-### ToTransform
-    @Deprecated public static IByteReader ToTransform(byte[] bytes)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToByteReader.</span>
+* <code>IOException</code>
+
+### ToByteReader
+    @Deprecated public static IByteReader ToByteReader(byte[] bytes, int offset, int length)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ToReader instead.</span>
 
 **Parameters:**
 
-* <code>bytes</code> - The byte array to wrap.
+* <code>bytes</code> - Not documented yet.
+
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>bytes</code> begins.
+
+* <code>length</code> - The length, in bytes, of the desired portion of <code>bytes</code>
+ (but not more than <code>bytes</code> 's length).
 
 **Returns:**
 
-* A byte reader wrapping the byte array.
+* An IByteReader object.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0 or
+ greater than "bytes"'s length, or "bytes"'s length minus "offset" is
+ less than "length".
 
-### ToTransform
-    @Deprecated public static IByteReader ToTransform(byte[] bytes, int offset, int length)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToByteReader.</span>
+* <code>NullPointerException</code> - The parameter "bytes" is null.
+
+### ToByteReader
+    @Deprecated public static IByteReader ToByteReader(InputStream input)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ToReader instead.</span>
 
 **Parameters:**
 
-* <code>bytes</code> - The byte array to wrap.
-
-* <code>offset</code> - A zero-based index showing where the desired portion of
- "bytes" begins.
-
-* <code>length</code> - The length, in bytes, of the desired portion of "bytes" (but
- not more than "bytes" 's length).
+* <code>input</code> - Not documented yet.
 
 **Returns:**
 
-* A byte reader wrapping the byte array.
+* An IByteReader object.
 
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
-
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
- length minus <code>offset</code> is less than <code>length</code>.
-
-### ToTransform
-    @Deprecated public static IByteReader ToTransform(InputStream input)
-<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToByteReader.</span>
+### ToByteReader
+    @Deprecated public static IByteReader ToByteReader(byte[] bytes)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Use ToReader instead.</span>
 
 **Parameters:**
 
-* <code>input</code> - The input stream to wrap.
+* <code>bytes</code> - Not documented yet.
 
 **Returns:**
 
-* A byte reader wrapping the input stream.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>input</code> is null.
+* An IByteReader object.
 
 ### ToWriter
     public static IWriter ToWriter(OutputStream output)

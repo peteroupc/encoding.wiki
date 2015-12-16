@@ -107,9 +107,12 @@ Contains methods for converting text from one character encoding to another.
  Reads a portion of a byte array from a data source and converts the bytes
  from a given encoding to a text string.
 * `static String DecodeToString(ICharacterEncoding encoding,
-              IByteReader transform)`<br>
+              IByteReader input)`<br>
  Reads bytes from a data source and converts the bytes from a given encoding
  to a text string.
+* `static String DecodeToString(ICharacterEncoding encoding,
+              InputStream input)`<br>
+ Not documented yet.
 * `static byte[] EncodeToBytes(ICharacterInput input,
              ICharacterEncoder encoder)`<br>
  Reads Unicode characters from a character input and writes them to a byte
@@ -141,10 +144,16 @@ Contains methods for converting text from one character encoding to another.
                IByteReader stream)`<br>
  Converts a character encoding into a character input stream, given a
  streamable source of bytes.
+* `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
+               InputStream input)`<br>
+ Not documented yet.
 * `static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding,
                       IByteReader stream)`<br>
  Converts a character encoding into a character input stream, given a
  streamable source of bytes.
+* `static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding,
+                      InputStream input)`<br>
+ Not documented yet.
 * `static ICharacterEncoding GetEncoding(String name)`<br>
  Returns a character encoding from the given name.
 * `static ICharacterEncoding GetEncoding(String name,
@@ -185,13 +194,13 @@ Character encoding object for the UTF-8 character encoding, which represents
 ## Method Details
 
 ### DecodeToString
-    public static String DecodeToString(ICharacterEncoding encoding, IByteReader transform)
+    public static String DecodeToString(ICharacterEncoding encoding, IByteReader input)
 Reads bytes from a data source and converts the bytes from a given encoding
  to a text string. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
  ICharacterEncoding and can be called as follows:
- "encoding.DecodeString(transform)". If the object's class already has
- a DecodeToString method with the same parameters, that method takes
+ "encoding.DecodeString(input)". If the object's class already has a
+ DecodeToString method with the same parameters, that method takes
  precedence over this extension method.</p>
 
 **Parameters:**
@@ -200,7 +209,7 @@ Reads bytes from a data source and converts the bytes from a given encoding
  bytes that can&#x27;t be decoded are converted to the replacement
  character (U + FFFD).
 
-* <code>transform</code> - An object that implements a byte stream.
+* <code>input</code> - An object that implements a byte stream.
 
 **Returns:**
 
@@ -208,8 +217,11 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>transform</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>input</code> is null.
 
+### DecodeToString
+    public static String DecodeToString(ICharacterEncoding encoding, InputStream input)
+Not documented yet.
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)
 Reads a byte array from a data source and converts the bytes from a given
@@ -440,7 +452,7 @@ Converts a character encoding into a character input stream, given a
  UTF-8 before using the character encoding's decoder. <p>In the .NET
  implementation, this method is implemented as an extension method to
  any object implementing ICharacterEncoding and can be called as
- follows: "encoding.GetDecoderInput(transform)". If the object's class
+ follows: "encoding.GetDecoderInput(input)". If the object's class
  already has a GetDecoderInput method with the same parameters, that
  method takes precedence over this extension method.</p>
 
@@ -457,6 +469,9 @@ Converts a character encoding into a character input stream, given a
 
 * An ICharacterInput object.
 
+### GetDecoderInput
+    public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, InputStream input)
+Not documented yet.
 ### GetDecoderInputSkipBom
     public static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding, IByteReader stream)
 Converts a character encoding into a character input stream, given a
@@ -467,9 +482,9 @@ Converts a character encoding into a character input stream, given a
  Encoding standard.</p> <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
  ICharacterEncoding and can be called as follows:
- "encoding.GetDecoderInput(transform)". If the object's class already
- has a GetDecoderInput method with the same parameters, that method
- takes precedence over this extension method.</p>
+ "encoding.GetDecoderInput(input)". If the object's class already has
+ a GetDecoderInput method with the same parameters, that method takes
+ precedence over this extension method.</p>
 
 **Parameters:**
 
@@ -484,6 +499,9 @@ Converts a character encoding into a character input stream, given a
 
 * An ICharacterInput object.
 
+### GetDecoderInputSkipBom
+    public static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding, InputStream input)
+Not documented yet.
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name)
 Returns a character encoding from the given name.
