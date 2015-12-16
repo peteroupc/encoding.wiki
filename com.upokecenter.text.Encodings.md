@@ -131,8 +131,18 @@ Contains methods for converting text from one character encoding to another.
  Reads Unicode characters from a character input and writes them to a byte
  array encoded in a given character encoding.
 * `static void EncodeToWriter(ICharacterInput input,
+              ICharacterEncoder encoder,
+              OutputStream output)`<br>
+ Reads Unicode characters from a character input and writes them to a byte
+ array encoded in a given character encoding.
+* `static void EncodeToWriter(ICharacterInput input,
               ICharacterEncoding encoding,
               IWriter writer)`<br>
+ Reads Unicode characters from a character input and writes them to a byte
+ array encoded using the given character encoder.
+* `static void EncodeToWriter(ICharacterInput input,
+              ICharacterEncoding encoding,
+              OutputStream output)`<br>
  Reads Unicode characters from a character input and writes them to a byte
  array encoded using the given character encoder.
 * `static void EncodeToWriter(String str,
@@ -140,20 +150,23 @@ Contains methods for converting text from one character encoding to another.
               IWriter writer)`<br>
  Converts a text string to bytes and writes the bytes to an output byte
  writer.
+* `static void EncodeToWriter(String str,
+              ICharacterEncoding enc,
+              OutputStream output)`<br>
+ Converts a text string to bytes and writes the bytes to an output data
+ stream.
 * `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
                IByteReader stream)`<br>
  Converts a character encoding into a character input stream, given a
  streamable source of bytes.
 * `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
                InputStream input)`<br>
- Not documented yet.
 * `static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding,
                       IByteReader stream)`<br>
  Converts a character encoding into a character input stream, given a
  streamable source of bytes.
 * `static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding,
                       InputStream input)`<br>
- Not documented yet.
 * `static ICharacterEncoding GetEncoding(String name)`<br>
  Returns a character encoding from the given name.
 * `static ICharacterEncoding GetEncoding(String name,
@@ -221,27 +234,7 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding encoding, InputStream input)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing
- ICharacterEncoding and can be called as follows:
- <code>encoding.DecodeToString(input)</code>. If the object's class already
- has a DecodeToString method with the same parameters, that method
- takes precedence over this extension method.</p>
-
-**Parameters:**
-
-* <code>encoding</code> - Not documented yet.
-
-* <code>input</code> - Not documented yet.
-
-**Returns:**
-
-* A string object.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>input</code> is null.
-
+Not documented yet.
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)
 Reads a byte array from a data source and converts the bytes from a given
@@ -464,6 +457,88 @@ Converts a text string to bytes and writes the bytes to an output byte
 * <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
  null.
 
+### EncodeToWriter
+    public static void EncodeToWriter(ICharacterInput input, ICharacterEncoding encoding, OutputStream output) throws IOException
+Reads Unicode characters from a character input and writes them to a byte
+ array encoded using the given character encoder. When writing to the
+ byte array, any characters that can't be encoded are replaced with
+ the byte 0x3f (the question mark character). <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing ICharacterInput and can be called as follows:
+ <code>input.EncodeToBytes(encoding)</code>. If the object's class already
+ has a EncodeToBytes method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>input</code> - An object that implements a stream of universal code points.
+
+* <code>encoding</code> - An object that implements a character encoding.
+
+* <code>output</code> - A writable data stream.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>encoding</code> is null.
+
+* <code>IOException</code>
+
+### EncodeToWriter
+    public static void EncodeToWriter(ICharacterInput input, ICharacterEncoder encoder, OutputStream output) throws IOException
+Reads Unicode characters from a character input and writes them to a byte
+ array encoded in a given character encoding. When writing to the byte
+ array, any characters that can't be encoded are replaced with the
+ byte 0x3f (the question mark character). <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing ICharacterInput and can be called as follows:
+ <code>input.EncodeToBytes(encoder)</code>. If the object's class already
+ has a EncodeToBytes method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>input</code> - An object that implements a stream of universal code points.
+
+* <code>encoder</code> - An object that implements a character encoder.
+
+* <code>output</code> - A writable data stream.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
+ is null.
+
+* <code>IOException</code>
+
+### EncodeToWriter
+    public static void EncodeToWriter(String str, ICharacterEncoding enc, OutputStream output) throws IOException
+Converts a text string to bytes and writes the bytes to an output data
+ stream. When reading the string, any unpaired surrogate characters
+ are replaced with the replacement character (U + FFFD), and when
+ writing to the byte stream, any characters that can't be encoded are
+ replaced with the byte 0x3f (the question mark character). <p>In the
+ .NET implementation, this method is implemented as an extension
+ method to any string object and can be called as follows:
+ <code>str.EncodeToBytes(enc, writer)</code>. If the object's class already
+ has a EncodeToBytes method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>str</code> - A string object to encode.
+
+* <code>enc</code> - An object implementing a character encoding (gives access to an
+ encoder and a decoder).
+
+* <code>output</code> - A writable data stream.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
+ null.
+
+* <code>IOException</code>
+
 ### GetDecoderInput
     public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, IByteReader stream)
 Converts a character encoding into a character input stream, given a
@@ -491,23 +566,6 @@ Converts a character encoding into a character input stream, given a
 
 ### GetDecoderInput
     public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, InputStream input)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing
- ICharacterEncoding and can be called as follows:
- <code>encoding.GetDecoderInput(input)</code>. If the object's class already
- has a GetDecoderInput method with the same parameters, that method
- takes precedence over this extension method.</p>
-
-**Parameters:**
-
-* <code>encoding</code> - Not documented yet.
-
-* <code>input</code> - Not documented yet.
-
-**Returns:**
-
-* An ICharacterInput object.
-
 ### GetDecoderInputSkipBom
     public static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding, IByteReader stream)
 Converts a character encoding into a character input stream, given a
@@ -537,23 +595,6 @@ Converts a character encoding into a character input stream, given a
 
 ### GetDecoderInputSkipBom
     public static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding, InputStream input)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing
- ICharacterEncoding and can be called as follows:
- <code>encoding.GetDecoderInputSkipBom(input)</code>. If the object's class
- already has a GetDecoderInputSkipBom method with the same parameters,
- that method takes precedence over this extension method.</p>
-
-**Parameters:**
-
-* <code>encoding</code> - Not documented yet.
-
-* <code>input</code> - Not documented yet.
-
-**Returns:**
-
-* An ICharacterInput object.
-
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name)
 Returns a character encoding from the given name.
