@@ -29,7 +29,8 @@ Reads a portion of a byte array from the data source.
 
 **Returns:**
 
-* Not documented yet.
+* The number of bytes read from the data source. Can be less than
+ "length" if the end of the stream was reached.
 
 **Throws:**
 
@@ -56,7 +57,8 @@ Reads a portion of a byte array from the data source.
 
 **Returns:**
 
-* Not documented yet.
+* The number of bytes read from the data source. Can be less than
+ "length" if the end of the stream was reached.
 
 **Throws:**
 
