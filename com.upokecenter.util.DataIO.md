@@ -133,11 +133,11 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0 or
- greater than "bytes"'s length, or "bytes"'s length minus "offset" is
- less than "length".
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
-* <code>NullPointerException</code> - The parameter "bytes" is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToByteReader
     @Deprecated public static IByteReader ToByteReader(InputStream input)
