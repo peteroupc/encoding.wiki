@@ -588,7 +588,23 @@ Converts a character encoding into a character input stream, given a
 
 ### GetDecoderInput
     public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, InputStream input)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing
+ ICharacterEncoding and can be called as follows:
+ <code>encoding.GetDecoderInput(input)</code>. If the object's class already
+ has a GetDecoderInput method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>encoding</code> - Not documented yet.
+
+* <code>input</code> - Not documented yet.
+
+**Returns:**
+
+* An ICharacterInput object.
+
 ### GetDecoderInputSkipBom
     public static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding, IByteReader stream)
 Converts a character encoding into a character input stream, given a
@@ -618,7 +634,23 @@ Converts a character encoding into a character input stream, given a
 
 ### GetDecoderInputSkipBom
     public static ICharacterInput GetDecoderInputSkipBom(ICharacterEncoding encoding, InputStream input)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing
+ ICharacterEncoding and can be called as follows:
+ <code>encoding.GetDecoderInputSkipBom(input)</code>. If the object's class
+ already has a GetDecoderInputSkipBom method with the same parameters,
+ that method takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>encoding</code> - Not documented yet.
+
+* <code>input</code> - Not documented yet.
+
+**Returns:**
+
+* An ICharacterInput object.
+
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name)
 Returns a character encoding from the given name.
