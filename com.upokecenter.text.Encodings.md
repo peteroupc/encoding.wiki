@@ -740,18 +740,17 @@ Resolves a character encoding's name to a standard form. This involves
  leading and trailing whitespace is removed and the name converted to
  lowercase before resolving the encoding&#x27;s name. The Encoding
  Standard supports only the following encodings (and defines aliases
- for most of them):. <ul> <li> <code>utf-8</code> - UTF-8 (8-bit universal
- character set, the encoding recommended by the Encoding Standard for
- new data formats)</li> <li> <code>utf-16le</code> - UTF-16 little-endian
- (16-bit UCS)</li> <li> <code>utf-16be</code> - UTF-16 big-endian (16-bit
- UCS)</li> <li>The special-purpose encoding <code>x-user-defined</code></li> <li>The special-purpose encoding <code>replacement</code>, which this function returns only if one of several
+ for most of them):. <ul> <li> <code>utf-8</code> - UTF-8 (8-bit encoding of
+ the universal character set, the encoding recommended by the Encoding
+ Standard for new data formats)</li> <li> <code>utf-16le</code> - UTF-16
+ little-endian (16-bit UCS)</li> <li> <code>utf-16be</code> - UTF-16
+ big-endian (16-bit UCS)</li> <li>The special-purpose encoding <code>x-user-defined</code></li> <li>The special-purpose encoding <code>replacement</code>, which this function returns only if one of several
  aliases are passed to it, as defined in the Encoding Standard.</li>
  <li>28 legacy single-byte encodings: <ul> <li> <code>windows-1252</code> :
- Western Europe (Note: The Encoding Standard aliases the names <code>us-ascii</code> and <code>iso-8859-1</code> to <code>windows-1252</code>, which
- specifies a different character set from either; it differs from
- <code>iso-8859-1</code> by assigning different characters to some bytes
- from 0x80 to 0x9F. The Encoding Standard does this for compatibility
- with existing Web pages.)</li> <li> <code>iso-8859-2</code>, <code>windows-1250</code> : Central Europe</li> <li> <code>iso-8859-10</code> :
+ Western Europe (Note: The Encoding Standard aliases the names <code>us-ascii</code> and <code>iso-8859-1</code> to <code>windows-1252</code>, which uses
+ a different character set from either; it differs from <code>iso-8859-1</code> by assigning different characters to some bytes from 0x80
+ to 0x9F. The Encoding Standard does this for compatibility with
+ existing Web pages.)</li> <li> <code>iso-8859-2</code>, <code>windows-1250</code> : Central Europe</li> <li> <code>iso-8859-10</code> :
  Northern Europe</li> <li> <code>iso-8859-4</code>, <code>windows-1257</code> :
  Baltic</li> <li> <code>iso-8859-13</code> : Estonian</li> <li> <code>iso-8859-14</code> : Celtic</li> <li> <code>iso-8859-16</code> : Romanian</li>
  <li> <code>iso-8859-5</code>, <code>ibm866</code>, <code>koi8-r</code>, <code>windows-1251</code>, <code>x-mac-cyrillic</code> : Cyrillic</li> <li> <code>koi8-u</code> : Ukrainian</li> <li> <code>iso-8859-7</code>, <code>windows-1253</code>
