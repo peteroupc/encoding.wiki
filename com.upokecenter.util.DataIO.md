@@ -86,14 +86,14 @@ Wraps a portion of a byte array into a byte reader object. <p>In the .NET
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
- length minus <code>offset</code> is less than <code>length</code>.
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
+ less than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code>
+ 's length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToReader
     public static IReader ToReader(InputStream input) throws IOException
 Wraps an input stream into a reader object. If an IOException is thrown by
- the input stream, the reader object throws IllegalStateException
+ the input stream, the reader object throws InvalidOperationException
  instead. <p>In the .NET implementation, this method is implemented as
  an extension method to any object implementing InputStream and can be
  called as follows: <code>input.ToByteReader()</code>. If the object's class
@@ -133,9 +133,9 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
- length minus <code>offset</code> is less than <code>length</code>.
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
+ less than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code>
+ 's length minus <code>offset</code> is less than <code>length</code>.
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
@@ -166,7 +166,7 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 ### ToWriter
     public static IWriter ToWriter(OutputStream output)
 Wraps an output stream into a writer object. If an IOException is thrown by
- the input stream, the writer object throws IllegalStateException
+ the input stream, the writer object throws InvalidOperationException
  instead. <p>In the .NET implementation, this method is implemented as
  an extension method to any object implementing InputStream and can be
  called as follows: <code>output.ToWriter()</code>. If the object's class

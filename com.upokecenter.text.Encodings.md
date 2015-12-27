@@ -221,7 +221,7 @@ Reads bytes from a data source and converts the bytes from a given encoding
 **Parameters:**
 
 * <code>encoding</code> - An object that implements a given character encoding. Any
- bytes that can&#x27;t be decoded are converted to the replacement
+ bytes that can't be decoded are converted to the replacement
  character (U + FFFD).
 
 * <code>input</code> - An object that implements a byte stream.
@@ -232,7 +232,8 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>input</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> or
+ <code>input</code> is null.
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding encoding, InputStream input)
@@ -245,17 +246,19 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Parameters:**
 
-* <code>encoding</code> - Not documented yet.
+* <code>enc</code> - An object implementing a character encoding (gives access to an
+ encoder and a decoder).
 
-* <code>input</code> - Not documented yet.
+* <code>input</code> - A readable byte stream.
 
 **Returns:**
 
-* A string object.
+* A string consisting of the decoded text.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>input</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> or
+ <code>input</code> is null.
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)
@@ -281,8 +284,7 @@ Reads a byte array from a data source and converts the bytes from a given
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
- null.
+* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is null.
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes, int offset, int length)
@@ -314,12 +316,11 @@ Reads a portion of a byte array from a data source and converts the bytes
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
- null.
+* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
- length minus <code>offset</code> is less than <code>length</code>.
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
+ less than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code>
+ 's length minus <code>offset</code> is less than <code>length</code>.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(ICharacterInput input, ICharacterEncoding encoding)
@@ -371,8 +372,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code> is null.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, ICharacterEncoding enc)
@@ -382,7 +382,7 @@ Reads Unicode characters from a text string and writes them to a byte array
  character (U + FFFD), and when writing to the byte array, any
  characters that can't be encoded are replaced with the byte 0x3f (the
  question mark character). <p>In the .NET implementation, this method
- is implemented as an extension method to any string object and can be
+ is implemented as an extension method to any String object and can be
  called as follows: <code>str.EncodeToBytes(enc)</code>. If the object's
  class already has a EncodeToBytes method with the same parameters,
  that method takes precedence over this extension method.</p>
@@ -400,8 +400,7 @@ Reads Unicode characters from a text string and writes them to a byte array
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
- null.
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is null.
 
 ### EncodeToWriter
     public static void EncodeToWriter(ICharacterInput input, ICharacterEncoding encoding, IWriter writer)
@@ -449,8 +448,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code> is null.
 
 ### EncodeToWriter
     public static void EncodeToWriter(String str, ICharacterEncoding enc, IWriter writer)
@@ -460,7 +458,7 @@ Converts a text string to bytes and writes the bytes to an output byte
  writing to the byte stream, any characters that can't be encoded are
  replaced with the byte 0x3f (the question mark character). <p>In the
  .NET implementation, this method is implemented as an extension
- method to any string object and can be called as follows:
+ method to any String object and can be called as follows:
  <code>str.EncodeToBytes(enc, writer)</code>. If the object's class already
  has a EncodeToBytes method with the same parameters, that method
  takes precedence over this extension method.</p>
@@ -476,8 +474,7 @@ Converts a text string to bytes and writes the bytes to an output byte
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
- null.
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is null.
 
 ### EncodeToWriter
     public static void EncodeToWriter(ICharacterInput input, ICharacterEncoding encoding, OutputStream output) throws IOException
@@ -527,8 +524,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code> is null.
 
 * <code>IOException</code>
 
@@ -540,7 +536,7 @@ Converts a text string to bytes and writes the bytes to an output data
  writing to the byte stream, any characters that can't be encoded are
  replaced with the byte 0x3f (the question mark character). <p>In the
  .NET implementation, this method is implemented as an extension
- method to any string object and can be called as follows:
+ method to any String object and can be called as follows:
  <code>str.EncodeToBytes(enc, writer)</code>. If the object's class already
  has a EncodeToBytes method with the same parameters, that method
  takes precedence over this extension method.</p>
@@ -556,8 +552,7 @@ Converts a text string to bytes and writes the bytes to an output data
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
- null.
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is null.
 
 * <code>IOException</code>
 
@@ -597,9 +592,12 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Parameters:**
 
-* <code>encoding</code> - Not documented yet.
+* <code>encoding</code> - Encoding object that exposes a decoder to be converted into
+ a character input stream. If the decoder returns -2 (indicating a
+ decode error), the character input stream handles the error by
+ returning a replacement character in its place.
 
-* <code>input</code> - Not documented yet.
+* <code>stream</code> - Byte stream to convert into Unicode characters.
 
 **Returns:**
 
@@ -643,9 +641,12 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Parameters:**
 
-* <code>encoding</code> - Not documented yet.
+* <code>encoding</code> - Encoding object that exposes a decoder to be converted into
+ a character input stream. If the decoder returns -2 (indicating a
+ decode error), the character input stream handles the error by
+ returning a replacement character in its place.
 
-* <code>input</code> - Not documented yet.
+* <code>stream</code> - Byte stream to convert into Unicode characters.
 
 **Returns:**
 
@@ -673,11 +674,15 @@ Returns a character encoding from the given name.
 * <code>name</code> - A string naming a character encoding. See the ResolveAlias
  method. Can be null.
 
-* <code>forEmail</code> - A Boolean object.
+* <code>forEmail</code> - If false, uses the encoding resolution rules in the Encoding
+ Standard. If true, uses modified rules as described in the
+ ResolveAliasForEmail method.
 
 **Returns:**
 
-* An ICharacterEncoding object.
+* An object that enables encoding and decoding text in the given
+ character encoding. Returns null if the name is null or empty, or if
+ it names an unrecognized or unsupported encoding.
 
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name, boolean forEmail, boolean allowReplacement)
@@ -846,8 +851,7 @@ Converts a text string to a byte array using the given character encoder.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>str</code>
- is null.
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>str</code> is null.
 
 ### StringToInput
     public static ICharacterInput StringToInput(String str)
@@ -856,7 +860,7 @@ Converts a text string to a character input. The resulting input can then be
  code point, among other things. When reading the string, any unpaired
  surrogate characters are replaced with the replacement character
  (U + FFFD). <p>In the .NET implementation, this method is implemented
- as an extension method to any string object and can be called as
+ as an extension method to any String object and can be called as
  follows: <code>str.StringToInput(offset, length)</code>. If the object's
  class already has a StringToInput method with the same parameters,
  that method takes precedence over this extension method.</p>
@@ -880,7 +884,7 @@ Converts a portion of a text string to a character input. The resulting
  string code point by code point, among other things. When reading the
  string, any unpaired surrogate characters are replaced with the
  replacement character (U + FFFD). <p>In the .NET implementation, this
- method is implemented as an extension method to any string object and
+ method is implemented as an extension method to any String object and
  can be called as follows: <code>str.StringToInput(offset, length)</code>.
  If the object's class already has a StringToInput method with the
  same parameters, that method takes precedence over this extension
@@ -902,6 +906,6 @@ Converts a portion of a text string to a character input. The resulting
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
+ less than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
  length minus <code>offset</code> is less than <code>length</code>.

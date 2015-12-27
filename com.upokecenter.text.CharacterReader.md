@@ -275,9 +275,9 @@ Reads a series of code points from a Unicode stream or a string.
 
 * <code>NullPointerException</code> - The parameter <code>chars</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>index</code> or <code>length</code> is less
- than 0 or greater than <code>chars</code> 's length, or <code>chars</code> 's
- length minus <code>index</code> is less than <code>length</code>.
+* <code>IllegalArgumentException</code> - Either <code>index</code> or <code>length</code> is
+ less than 0 or greater than <code>chars</code> 's length, or <code>chars</code>
+ 's length minus <code>index</code> is less than <code>length</code>.
 
 ### ReadChar
     public int ReadChar()
