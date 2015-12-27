@@ -23,8 +23,8 @@ Contains methods for converting text from one character encoding to another.
  character set that includes the English letters and digits, common
  punctuation and symbols, and control characters. As used here, its
  code points match the code points within the Basic Latin range (0-127
- or U + 0000 to U + 007F) of the Unicode Standard.</li></ul> <p>There
- are several kinds of character encodings:</p> <ul> <li><b>Single-byte
+ or U + 0000 to U + 007F) of the Unicode Standard.</li></ul> <p>There are
+ several kinds of character encodings:</p> <ul> <li><b>Single-byte
  encodings</b> define a character set that assigns one code point to
  one byte. Thus, they can have a maximum of 256 code points. For
  example:</li> <li>(a) ISO 8859 encodings and
@@ -825,8 +825,8 @@ Converts a text string to a byte array encoded in a given character
     public static byte[] StringToBytes(ICharacterEncoder encoder, String str)
 Converts a text string to a byte array using the given character encoder.
  When reading the string, any unpaired surrogate characters are
- replaced with the replacement character (U + FFFD), and when writing
- to the byte array, any characters that can't be encoded are replaced
+ replaced with the replacement character (U + FFFD), and when writing to
+ the byte array, any characters that can't be encoded are replaced
  with the byte 0x3f (the question mark character). <p>In the .NET
  implementation, this method is implemented as an extension method to
  any object implementing ICharacterEncoder and can be called as
@@ -854,9 +854,9 @@ Converts a text string to a byte array using the given character encoder.
 Converts a text string to a character input. The resulting input can then be
  used to encode the text to bytes, or to read the string code point by
  code point, among other things. When reading the string, any unpaired
- surrogate characters are replaced with the replacement character (U +
- FFFD). <p>In the .NET implementation, this method is implemented as
- an extension method to any string object and can be called as
+ surrogate characters are replaced with the replacement character
+ (U + FFFD). <p>In the .NET implementation, this method is implemented
+ as an extension method to any string object and can be called as
  follows: <code>str.StringToInput(offset, length)</code>. If the object's
  class already has a StringToInput method with the same parameters,
  that method takes precedence over this extension method.</p>

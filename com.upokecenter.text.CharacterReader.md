@@ -18,8 +18,7 @@ A general-purpose character input for reading text from byte streams and
                int mode)`<br>
  Initializes a new instance of the CharacterReader class; will skip the
  byte-order mark (U + FEFF) if it appears first in the stream and
- replace invalidly encoded bytes with replacement characters (U +
- FFFD).
+ replace invalidly encoded bytes with replacement characters (U + FFFD).
 * `CharacterReader(InputStream stream,
                int mode,
                boolean errorThrow)`<br>
@@ -33,15 +32,14 @@ A general-purpose character input for reading text from byte streams and
 * `CharacterReader(String str)`<br>
  Initializes a new instance of the CharacterReader class using a Unicode
  16-bit string; if the string begins with a byte-order mark (U + FEFF),
- it won't be skipped, and any unpaired surrogate code points (U + D800
+ it won't be skipped, and any unpaired surrogate code points (U+D800
  to U + DFFF) in the string are replaced with replacement characters
  (U + FFFD).
 * `CharacterReader(String str,
                boolean skipByteOrderMark)`<br>
  Initializes a new instance of the CharacterReader class using a Unicode
- 16-bit string; any unpaired surrogate code points (U + D800 to U +
- DFFF) in the string are replaced with replacement characters (U +
- FFFD).
+ 16-bit string; any unpaired surrogate code points (U + D800 to U + DFFF)
+ in the string are replaced with replacement characters (U + FFFD).
 * `CharacterReader(String str,
                boolean skipByteOrderMark,
                boolean errorThrow)`<br>
@@ -65,8 +63,7 @@ A general-purpose character input for reading text from byte streams and
                int mode)`<br>
  Initializes a new instance of the CharacterReader class; will skip the
  byte-order mark (U + FEFF) if it appears first in the stream and
- replace invalidly encoded bytes with replacement characters (U +
- FFFD).
+ replace invalidly encoded bytes with replacement characters (U + FFFD).
 * `CharacterReader(InputStream stream,
                int mode,
                boolean errorThrow)`<br>
@@ -80,15 +77,14 @@ A general-purpose character input for reading text from byte streams and
 * `CharacterReader(String str)`<br>
  Initializes a new instance of the CharacterReader class using a Unicode
  16-bit string; if the string begins with a byte-order mark (U + FEFF),
- it won't be skipped, and any unpaired surrogate code points (U + D800
+ it won't be skipped, and any unpaired surrogate code points (U+D800
  to U + DFFF) in the string are replaced with replacement characters
  (U + FFFD).
 * `CharacterReader(String str,
                boolean skipByteOrderMark)`<br>
  Initializes a new instance of the CharacterReader class using a Unicode
- 16-bit string; any unpaired surrogate code points (U + D800 to U +
- DFFF) in the string are replaced with replacement characters (U +
- FFFD).
+ 16-bit string; any unpaired surrogate code points (U + D800 to U + DFFF)
+ in the string are replaced with replacement characters (U + FFFD).
 * `CharacterReader(String str,
                boolean skipByteOrderMark,
                boolean errorThrow)`<br>
@@ -101,7 +97,7 @@ A general-purpose character input for reading text from byte streams and
     public CharacterReader(String str)
 Initializes a new instance of the CharacterReader class using a Unicode
  16-bit string; if the string begins with a byte-order mark (U + FEFF),
- it won't be skipped, and any unpaired surrogate code points (U + D800
+ it won't be skipped, and any unpaired surrogate code points (U+D800
  to U + DFFF) in the string are replaced with replacement characters
  (U + FFFD).
 
@@ -116,9 +112,8 @@ Initializes a new instance of the CharacterReader class using a Unicode
 ### CharacterReader
     public CharacterReader(String str, boolean skipByteOrderMark)
 Initializes a new instance of the CharacterReader class using a Unicode
- 16-bit string; any unpaired surrogate code points (U + D800 to U +
- DFFF) in the string are replaced with replacement characters (U +
- FFFD).
+ 16-bit string; any unpaired surrogate code points (U + D800 to U + DFFF)
+ in the string are replaced with replacement characters (U + FFFD).
 
 **Parameters:**
 
@@ -145,8 +140,8 @@ Initializes a new instance of the CharacterReader class using a Unicode
 
 * <code>errorThrow</code> - If true, will throw an exception if unpaired surrogate
  code points (U + D800 to U + DFFF) are found in the string. If false,
- replaces those byte sequences with replacement characters (U + FFFD)
- as the stream is read.
+ replaces those byte sequences with replacement characters (U + FFFD) as
+ the stream is read.
 
 **Throws:**
 
@@ -178,19 +173,19 @@ Initializes a new instance of the CharacterReader class; will skip the
 
 * <code>mode</code> - The method to use when detecting encodings other than UTF-8 in
  the byte stream. This usually involves checking whether the stream
- begins with a byte-order mark (BOM, U + FEFF) or a non-zero basic
- code point (NZB, U + 0001 to U + 007F) before reading the rest of the
- stream. This value can be one of the following: <ul> <li>0: UTF-8
- only.</li> <li>1: Detect UTF-16 using BOM or NZB, otherwise
- UTF-8.</li> <li>2: Detect UTF-16/UTF-32 using BOM or NZB, otherwise
- UTF-8. (Tries to detect UTF-32 first.)</li> <li>3: Detect UTF-16
- using BOM, otherwise UTF-8.</li> <li>4: Detect UTF-16/UTF-32 using
- BOM, otherwise UTF-8. (Tries to detect UTF-32 first.)</li></ul>.
+ begins with a byte-order mark (BOM, U + FEFF) or a non-zero basic code
+ point (NZB, U + 0001 to U + 007F) before reading the rest of the stream.
+ This value can be one of the following: <ul> <li>0: UTF-8 only.</li>
+ <li>1: Detect UTF-16 using BOM or NZB, otherwise UTF-8.</li> <li>2:
+ Detect UTF-16/UTF-32 using BOM or NZB, otherwise UTF-8. (Tries to
+ detect UTF-32 first.)</li> <li>3: Detect UTF-16 using BOM, otherwise
+ UTF-8.</li> <li>4: Detect UTF-16/UTF-32 using BOM, otherwise UTF-8.
+ (Tries to detect UTF-32 first.)</li></ul>.
 
 * <code>errorThrow</code> - If true, will throw an exception if invalid byte sequences
  (in the detected encoding) are found in the byte stream. If false,
- replaces those byte sequences with replacement characters (U + FFFD)
- as the stream is read.
+ replaces those byte sequences with replacement characters (U + FFFD) as
+ the stream is read.
 
 **Throws:**
 
@@ -200,8 +195,7 @@ Initializes a new instance of the CharacterReader class; will skip the
     public CharacterReader(InputStream stream, int mode)
 Initializes a new instance of the CharacterReader class; will skip the
  byte-order mark (U + FEFF) if it appears first in the stream and
- replace invalidly encoded bytes with replacement characters (U +
- FFFD).
+ replace invalidly encoded bytes with replacement characters (U + FFFD).
 
 **Parameters:**
 
@@ -209,14 +203,14 @@ Initializes a new instance of the CharacterReader class; will skip the
 
 * <code>mode</code> - The method to use when detecting encodings other than UTF-8 in
  the byte stream. This usually involves checking whether the stream
- begins with a byte-order mark (BOM, U + FEFF) or a non-zero basic
- code point (NZB, U + 0001 to U + 007F) before reading the rest of the
- stream. This value can be one of the following: <ul> <li>0: UTF-8
- only.</li> <li>1: Detect UTF-16 using BOM or NZB, otherwise
- UTF-8.</li> <li>2: Detect UTF-16/UTF-32 using BOM or NZB, otherwise
- UTF-8. (Tries to detect UTF-32 first.)</li> <li>3: Detect UTF-16
- using BOM, otherwise UTF-8.</li> <li>4: Detect UTF-16/UTF-32 using
- BOM, otherwise UTF-8. (Tries to detect UTF-32 first.)</li></ul>.
+ begins with a byte-order mark (BOM, U + FEFF) or a non-zero basic code
+ point (NZB, U + 0001 to U + 007F) before reading the rest of the stream.
+ This value can be one of the following: <ul> <li>0: UTF-8 only.</li>
+ <li>1: Detect UTF-16 using BOM or NZB, otherwise UTF-8.</li> <li>2:
+ Detect UTF-16/UTF-32 using BOM or NZB, otherwise UTF-8. (Tries to
+ detect UTF-32 first.)</li> <li>3: Detect UTF-16 using BOM, otherwise
+ UTF-8.</li> <li>4: Detect UTF-16/UTF-32 using BOM, otherwise UTF-8.
+ (Tries to detect UTF-32 first.)</li></ul>.
 
 **Throws:**
 
@@ -232,19 +226,19 @@ Initializes a new instance of the CharacterReader class.
 
 * <code>mode</code> - The method to use when detecting encodings other than UTF-8 in
  the byte stream. This usually involves checking whether the stream
- begins with a byte-order mark (BOM, U + FEFF) or a non-zero basic
- code point (NZB, U + 0001 to U + 007F) before reading the rest of the
- stream. This value can be one of the following: <ul> <li>0: UTF-8
- only.</li> <li>1: Detect UTF-16 using BOM or NZB, otherwise
- UTF-8.</li> <li>2: Detect UTF-16/UTF-32 using BOM or NZB, otherwise
- UTF-8. (Tries to detect UTF-32 first.)</li> <li>3: Detect UTF-16
- using BOM, otherwise UTF-8.</li> <li>4: Detect UTF-16/UTF-32 using
- BOM, otherwise UTF-8. (Tries to detect UTF-32 first.)</li></ul>.
+ begins with a byte-order mark (BOM, U + FEFF) or a non-zero basic code
+ point (NZB, U + 0001 to U + 007F) before reading the rest of the stream.
+ This value can be one of the following: <ul> <li>0: UTF-8 only.</li>
+ <li>1: Detect UTF-16 using BOM or NZB, otherwise UTF-8.</li> <li>2:
+ Detect UTF-16/UTF-32 using BOM or NZB, otherwise UTF-8. (Tries to
+ detect UTF-32 first.)</li> <li>3: Detect UTF-16 using BOM, otherwise
+ UTF-8.</li> <li>4: Detect UTF-16/UTF-32 using BOM, otherwise UTF-8.
+ (Tries to detect UTF-32 first.)</li></ul>.
 
 * <code>errorThrow</code> - If true, will throw an exception if invalid byte sequences
  (in the detected encoding) are found in the byte stream. If false,
- replaces those byte sequences with replacement characters (U + FFFD)
- as the stream is read.
+ replaces those byte sequences with replacement characters (U + FFFD) as
+ the stream is read.
 
 * <code>dontSkipUtf8Bom</code> - If the stream is detected as UTF-8 and this parameter
  is <code>true</code>, won't skip the BOM character if it occurs at the
