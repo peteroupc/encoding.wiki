@@ -7,11 +7,11 @@ A growable array of bytes.
 ## Methods
 
 * `ArrayWriter()`<br>
- Initializes a new instance of the ArrayWriter class with a default buffer
- size.
+ Initializes a new instance of the  class with a
+ default buffer size.
 * `ArrayWriter(int initialSize)`<br>
- Initializes a new instance of the ArrayWriter class with the given initial
- buffer size.
+ Initializes a new instance of the  class with the
+ given initial buffer size.
 * `void Clear()`<br>
  Offers a fast way to reset the length of the array writer's data to 0.
 * `byte[] ToArray()`<br>
@@ -26,22 +26,22 @@ A growable array of bytes.
 ## Constructors
 
 * `ArrayWriter()`<br>
- Initializes a new instance of the ArrayWriter class with a default buffer
- size.
+ Initializes a new instance of the  class with a
+ default buffer size.
 * `ArrayWriter(int initialSize)`<br>
- Initializes a new instance of the ArrayWriter class with the given initial
- buffer size.
+ Initializes a new instance of the  class with the
+ given initial buffer size.
 
 ## Method Details
 
 ### ArrayWriter
     public ArrayWriter()
-Initializes a new instance of the ArrayWriter class with a default buffer
- size.
+Initializes a new instance of the <see cref='ArrayWriter'/> class with a
+ default buffer size.
 ### ArrayWriter
     public ArrayWriter(int initialSize)
-Initializes a new instance of the ArrayWriter class with the given initial
- buffer size.
+Initializes a new instance of the <see cref='ArrayWriter'/> class with the
+ given initial buffer size.
 
 **Parameters:**
 

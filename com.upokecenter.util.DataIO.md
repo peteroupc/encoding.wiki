@@ -120,7 +120,7 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 **Parameters:**
 
-* <code>bytes</code> - Not documented yet.
+* <code>bytes</code> - The parameter <code>bytes</code> is not documented yet.
 
 * <code>offset</code> - A zero-based index showing where the desired portion of <code>bytes</code> begins.
 
@@ -145,7 +145,7 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 **Parameters:**
 
-* <code>input</code> - Not documented yet.
+* <code>input</code> - The parameter <code>input</code> is not documented yet.
 
 **Returns:**
 
@@ -157,7 +157,7 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 **Parameters:**
 
-* <code>bytes</code> - Not documented yet.
+* <code>bytes</code> - The parameter <code>bytes</code> is not documented yet.
 
 **Returns:**
 

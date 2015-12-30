@@ -390,7 +390,7 @@ Reads Unicode characters from a text string and writes them to a byte array
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A text string.
 
 * <code>enc</code> - An object implementing a character encoding (gives access to an
  encoder and a decoder).
@@ -466,7 +466,7 @@ Converts a text string to bytes and writes the bytes to an output byte
 
 **Parameters:**
 
-* <code>str</code> - A string object to encode.
+* <code>str</code> - A text string to encode.
 
 * <code>enc</code> - An object implementing a character encoding (gives access to an
  encoder and a decoder).
@@ -544,7 +544,7 @@ Converts a text string to bytes and writes the bytes to an output data
 
 **Parameters:**
 
-* <code>str</code> - A string object to encode.
+* <code>str</code> - A text string to encode.
 
 * <code>enc</code> - An object implementing a character encoding (gives access to an
  encoder and a decoder).
@@ -872,7 +872,7 @@ Converts a text string to a character input. The resulting input can then be
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A text string.
 
 **Returns:**
 
@@ -897,7 +897,7 @@ Converts a portion of a text string to a character input. The resulting
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A text string.
 
 * <code>offset</code> - A zero-based index showing where the desired portion of <code>str</code> begins.
 
