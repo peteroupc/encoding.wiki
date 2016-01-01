@@ -88,7 +88,7 @@ Wraps a portion of a byte array into a byte reader object. <p>In the .NET
 
 * <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
  less than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code>
- 's length minus <code>offset</code> is less than <code>length</code>.
+ ' s length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToReader
     public static IReader ToReader(InputStream input) throws IOException
@@ -135,7 +135,7 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 * <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
  less than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code>
- 's length minus <code>offset</code> is less than <code>length</code>.
+ ' s length minus <code>offset</code> is less than <code>length</code>.
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 

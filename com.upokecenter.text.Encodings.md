@@ -258,8 +258,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoding</code> or
- <code>input</code> is null.
+* <code>NullPointerException</code> - The parameter "encoding" or <code>input</code> is null.
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)
@@ -321,7 +320,7 @@ Reads a portion of a byte array from a data source and converts the bytes
 
 * <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
  less than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code>
- 's length minus <code>offset</code> is less than <code>length</code>.
+ ' s length minus <code>offset</code> is less than <code>length</code>.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(ICharacterInput input, ICharacterEncoding encoding)
@@ -598,7 +597,7 @@ Not documented yet. <p>In the .NET implementation, this method is
  decode error), the character input stream handles the error by
  returning a replacement character in its place.
 
-* <code>stream</code> - Byte stream to convert into Unicode characters.
+* <code>input</code> - Byte stream to convert into Unicode characters.
 
 **Returns:**
 
@@ -614,9 +613,10 @@ Converts a character encoding into a character input stream, given a
  Encoding standard.</p> <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
  ICharacterEncoding and can be called as follows:
- "encoding.GetDecoderInput(input)". If the object's class already has
- a GetDecoderInput method with the same parameters, that method takes
- precedence over this extension method.</p>
+ <code>encoding.GetDecoderInputSkipBom(input)</code>. If the object's class
+ already has a <code>GetDecoderInputSkipBom</code> method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
 
 **Parameters:**
 
@@ -642,8 +642,9 @@ Converts a character encoding into a character input stream, given a
  extension method to any object implementing ICharacterEncoding and
  can be called as follows:
  <code>encoding.GetDecoderInputSkipBom(input)</code>. If the object's class
- already has a GetDecoderInputSkipBom method with the same parameters,
- that method takes precedence over this extension method.</p>
+ already has a <code>GetDecoderInputSkipBom</code> method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
 
 **Parameters:**
 
@@ -652,7 +653,7 @@ Converts a character encoding into a character input stream, given a
  decode error), the character input stream handles the error by
  returning a replacement character in its place.
 
-* <code>stream</code> - Byte stream to convert into Unicode characters.
+* <code>input</code> - Byte stream to convert into Unicode characters.
 
 **Returns:**
 
@@ -912,5 +913,5 @@ Converts a portion of a text string to a character input. The resulting
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 * <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is
- less than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+ less than 0 or greater than <code>str</code> 's length, or <code>str</code> ' s
  length minus <code>offset</code> is less than <code>length</code>.

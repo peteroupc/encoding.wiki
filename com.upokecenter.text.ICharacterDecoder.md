@@ -30,7 +30,7 @@ Reads bytes from an input transform until a Unicode code point is decoded or
  maintain internal state, including data on bytes already read, so
  this parameter should not change when using the same character
  decoder object. It's also possible for the decoder to read no bytes
- but still return a code point, depending on the encoding it suppports
+ but still return a code point, depending on the encoding it supports
  and its internal state.
 
 **Returns:**
@@ -56,7 +56,7 @@ Reads bytes from an input transform until a Unicode code point is decoded or
  maintain internal state, including data on bytes already read, so
  this parameter should not change when using the same character
  decoder object. It's also possible for the decoder to read no bytes
- but still return a code point, depending on the encoding it suppports
+ but still return a code point, depending on the encoding it supports
  and its internal state.
 
 **Returns:**
