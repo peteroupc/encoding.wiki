@@ -274,7 +274,8 @@ Reads a byte array from a data source and converts the bytes from a given
 
 **Parameters:**
 
-* <code>enc</code> - An ICharacterEncoding object.
+* <code>enc</code> - An object implementing a character encoding (gives access to an
+ encoder and a decoder).
 
 * <code>bytes</code> - A byte array.
 
@@ -670,7 +671,8 @@ Returns a character encoding from the given name.
 
 **Returns:**
 
-* An ICharacterEncoding object.
+* An object implementing a character encoding (gives access to an
+ encoder and a decoder).
 
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name, boolean forEmail)
